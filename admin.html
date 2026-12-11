@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Panel | G.G. Aberturas</title>
+<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="styles.css">
+<style>body{background:var(--ink);color:#fff;padding:24px}.box{max-width:760px;margin:0 auto}.row{display:grid;grid-template-columns:96px 1fr auto;gap:14px;align-items:center;background:#171a1f;padding:14px;border-radius:34px 10px 34px 10px;margin-bottom:12px}.row img,.row .ph{width:96px;height:96px;object-fit:cover;border-radius:28px 8px 28px 8px;background:#2a2f37;display:grid;place-items:center;color:#8b919a;font-size:.8rem;text-align:center}.row h3{font:700 1.1rem Outfit;margin-bottom:6px}.note{background:#2a2316;color:#f0d9a8;padding:14px 18px;border-radius:24px 8px 24px 8px;margin-bottom:24px;font-size:.92rem}.fl{display:grid;gap:8px;justify-items:end}.fl label.up{cursor:pointer;padding:8px 14px;border-radius:999px;border:2px solid #3a3f47;font-size:.85rem}.fl input[type=file]{display:none}#login{max-width:340px;margin:20vh auto;display:grid;gap:14px}@media(max-width:560px){.row{grid-template-columns:72px 1fr}.row img,.row .ph{width:72px;height:72px}.fl{grid-column:1/-1;justify-items:stretch}}</style></head>
+<body>
+<form id="login"><h2 style="margin:0">Panel de administración</h2><p class="sub" style="margin:0">Clave de la demo: <b>demo</b></p><input type="password" id="pw" placeholder="Clave" autocomplete="off"><button class="btn btn-wa" type="submit">Entrar</button></form>
+<div class="box" id="panel" hidden>
+<h2 style="margin-bottom:12px">Editá tus servicios</h2>
+<p class="note">Demo: los cambios se guardan en este navegador. En la web real se guardan en una base de datos y se ven en todos los dispositivos.</p>
+<div id="rows"></div>
+<p style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px"><a class="btn btn-wa" href="index.html">Ver la web</a><button class="btn btn-ghost" id="reset">Volver a los valores originales</button></p>
+</div>
+<script src="data.js"></script>
+<script>
+const $=s=>document.querySelector(s);let ov={};try{ov=JSON.parse(localStorage.getItem("gg_overrides")||"{}")}catch(e){}
+$("#login").onsubmit=e=>{e.preventDefault();if($("#pw").value==="demo"){$("#login").hidden=true;$("#panel").hidden=false;draw()}else{$("#pw").value="";$("#pw").placeholder="Clave incorrecta"}};
+const save=()=>localStorage.setItem("gg_overrides",JSON.stringify(ov));
+function draw(){const R=$("#rows");R.innerHTML="";CONFIG.servicios.forEach(s=>{const o=ov[s.id]||{},foto=o.foto??s.foto,precio=o.precio??s.precio;const d=document.createElement("div");d.className="row";
+d.innerHTML=`${foto?`<img src="${foto}" alt="">`:`<div class="ph">Sin foto</div>`}<div><h3>${s.nombre}</h3><label style="font-size:.8rem;color:#9aa0a8">Precio desde ($, vacío = no mostrar)</label><input type="number" min="0" step="1000" value="${precio||""}"></div><div class="fl"><label class="up">Cambiar foto<input type="file" accept="image/*"></label></div>`;
+d.querySelector("input[type=number]").onchange=e=>{(ov[s.id]=ov[s.id]||{}).precio=Number(e.target.value)||0;save()};
+d.querySelector("input[type=file]").onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{const c=document.createElement("canvas"),k=Math.min(1,900/img.width);c.width=img.width*k;c.height=img.height*k;c.getContext("2d").drawImage(img,0,0,c.width,c.height);(ov[s.id]=ov[s.id]||{}).foto=c.toDataURL("image/jpeg",.82);save();draw()};img.src=URL.createObjectURL(f)};
+R.append(d)})}
+$("#reset").onclick=()=>{localStorage.removeItem("gg_overrides");ov={};draw()};
+</script></body></html>
