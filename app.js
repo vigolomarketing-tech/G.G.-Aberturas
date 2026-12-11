@@ -97,22 +97,29 @@ const nav = $("#nav"), bg = $("#burger");
 bg.onclick = () => { const o = nav.classList.toggle("open"); bg.setAttribute("aria-expanded", o); };
 nav.addEventListener("click", e => { if (e.target.tagName === "A") { nav.classList.remove("open"); bg.setAttribute("aria-expanded", false); } });
 
-// ventana 3D del hero
-const win = $("#win"), stage = $("#stage");
-let open = 0, target = 0, auto = true;
+// puerta doble del hero: se abre sola y sigue con el scroll
+const hero = $("#hero"), pin = $("#inicio");
 const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
-function setOpen(v) { open = v; win.style.setProperty("--open", v); }
-stage.addEventListener("pointermove", e => {
-  const r = stage.getBoundingClientRect();
-  const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-  win.style.setProperty("--ry", (-14 + x * 26) + "deg"); win.style.setProperty("--rx", (4 - y * 14) + "deg");
-});
-win.addEventListener("click", () => { auto = false; setOpen(open > .5 ? 0 : 1); });
-let sx = null;
-win.addEventListener("pointerdown", e => { sx = e.clientX; });
-addEventListener("pointerup", e => { if (sx !== null && Math.abs(e.clientX - sx) > 30) { auto = false; setOpen(e.clientX < sx ? 1 : 0); } sx = null; });
-addEventListener("deviceorientation", e => { if (e.gamma != null) win.style.setProperty("--ry", (-14 + Math.max(-30, Math.min(30, e.gamma)) * .6) + "deg"); });
-if (!reduce) { setTimeout(() => auto && setOpen(1), 1400); setInterval(() => auto && setOpen(open ? 0 : 1), 4200); }
+const goal = innerWidth < 700 ? .92 : .8;
+let auto = reduce ? goal : 0;
+function paint() {
+  const span = pin.offsetHeight - innerHeight;
+  const s = Math.max(0, Math.min(1, -pin.getBoundingClientRect().top / span));
+  hero.style.setProperty("--p", (auto + (1 - auto) * s).toFixed(4));
+}
+addEventListener("scroll", paint, { passive: true });
+addEventListener("resize", paint);
+paint();
+if (!reduce) {
+  const t0 = performance.now() + 900, dur = 2400;
+  const step = t => {
+    const k = Math.max(0, Math.min(1, (t - t0) / dur));
+    auto = goal * (1 - Math.pow(1 - k, 3));
+    paint();
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
 
 // loader
 addEventListener("load", () => setTimeout(() => $("#loader").classList.add("off"), 700));
