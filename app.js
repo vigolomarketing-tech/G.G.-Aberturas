@@ -103,8 +103,7 @@ const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
 const goal = innerWidth < 700 ? .92 : .8;
 let auto = reduce ? goal : 0;
 function paint() {
-  const span = pin.offsetHeight - innerHeight;
-  const s = Math.max(0, Math.min(1, -pin.getBoundingClientRect().top / span));
+  const s = Math.max(0, Math.min(1, -pin.getBoundingClientRect().top / (innerHeight * .75)));
   hero.style.setProperty("--p", (auto + (1 - auto) * s).toFixed(4));
 }
 addEventListener("scroll", paint, { passive: true });

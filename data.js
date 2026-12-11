@@ -38,9 +38,9 @@ const CONFIG = {
       texto: "Espejos personalizados, con o sin luz LED. Ovalados, rectangulares o a medida de tu baño, vestidor o living." },
     { id: "mosquiteros", nombre: "Mosquiteros", corto: "Fabricación y colocación", precio: 48000, foto: "img/mosquitero-corredizo.webp", icono: "mosquitero",
       texto: "Mosquiteros fijos y corredizos, fabricados a medida y colocados. Reparamos y cambiamos telas. Hoy con 15% OFF contratando 3 o más." },
-    { id: "cerramientos", nombre: "Cerramientos y techos", corto: "Vidrio y DVH", precio: 0, foto: "", icono: "techo", // PENDIENTE CLIENTE: foto
+    { id: "cerramientos", nombre: "Cerramientos y techos", corto: "Vidrio y DVH", precio: 0, foto: "img/cerramientos-ilustracion.webp", icono: "techo", // ilustración. PENDIENTE CLIENTE: reemplazar por foto real
       texto: "Cerramientos vidriados, galerías y techos vidriados en aluminio con DVH. Más luz, menos ruido y mejor aislación térmica." },
-    { id: "barandas", nombre: "Barandas", corto: "Vidrio y aluminio", precio: 0, foto: "", icono: "baranda", // PENDIENTE CLIENTE: foto
+    { id: "barandas", nombre: "Barandas", corto: "Vidrio y aluminio", precio: 0, foto: "img/barandas-ilustracion.webp", icono: "baranda", // ilustración. PENDIENTE CLIENTE: reemplazar por foto real
       texto: "Barandas de vidrio y aluminio para escaleras, balcones y terrazas. Seguras, modernas y sin mantenimiento." },
   ],
   obras: [
